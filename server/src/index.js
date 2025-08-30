@@ -7,6 +7,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import mongoose from "mongoose";
 import { validateApiKey } from "./services/openaiService.js";
+import chatRoutes from "./routes/chatRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -29,6 +30,8 @@ app.get("/test-openai", async (req, res) => {
       : "OpenAI API connect failed.",
   });
 });
+
+app.use("/api/chat", chatRoutes);
 
 mongoose
   .connect(process.env.MONGODB_URI)

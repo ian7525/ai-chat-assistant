@@ -13,7 +13,7 @@ export const createChatCompletion = async (messages, options = {}) => {
       messages,
       max_tokens: options.maxTokens || 1000,
       temperature: options.temperature || 0.7,
-      ...options,
+      // ...options,
     });
 
     return {
